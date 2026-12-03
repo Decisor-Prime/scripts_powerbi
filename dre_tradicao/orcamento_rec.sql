@@ -1,4 +1,13 @@
-select
-	*
-from
+SELECT
+	sk_decisor,
+	idempresa,
+	dtlcto::date,
+	cod_conta_nv2,
+	grupo,
+	subgrupo,
+	vlr,
+	bkey_empresa,
+	qtd,
+	idconta
+FROM
 	stg_tradicao.temp_tradicao_orcamento_receitas
