@@ -2,7 +2,7 @@ select
 	sk_decisor,
 	idempresa,
 	numero,
-	"data",
+	"data"::date,
 	split_part(idproduto,'.',1) idproduto,
 	qtd,
 	valor

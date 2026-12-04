@@ -13,7 +13,7 @@ with DRE_2026 as (
 			sum(ff.qtde)		AS qtd
 		from dre.final_faturamento ff
 		where cod_conta_nv2 is not null
-			and ff.sk_decisor in (2,77,80,84,85,86)
+			and ff.sk_decisor in (2,77,80,84,85,86,87)
 			GROUP BY 1,2,3,4,5,6
 		UNION ALL
 	--RECARGA CELULARES 1.7--
@@ -28,7 +28,7 @@ with DRE_2026 as (
 			0 as qtd
 		from dre.final_faturamento fd
 		where cod_conta_nv2 is null and grupo is null
-			 and fd.sk_decisor in (2,77,80,84,85,86)
+			 and fd.sk_decisor in (2,77,80,84,85,86,87)
 		group by 1,2,3,4,5,6
 		UNION ALL
 	--RECEITAS COMPANHIAS (REBATES) 1.8--
@@ -44,7 +44,7 @@ with DRE_2026 as (
 		from dre.final_despesas fd
 		where cod_conta_nv2 is not null
 			 AND cod_conta_nv2 in ('1.08')
-			 and fd.sk_decisor in (2,77,80,84,85,86)
+			 and fd.sk_decisor in (2,77,80,84,85,86,87)
 		UNION ALL
 	--PERDAS 1.9--
 		select
@@ -58,7 +58,7 @@ with DRE_2026 as (
 			0 as qtd
 		from dre.final_perdas fp
 		where cod_conta_nv2 is not null
-		and fp.sk_decisor in (2,77,80,84,85,86)
+		and fp.sk_decisor in (2,77,80,84,85,86,87)
 	--RECEITAS DIVERSAS 1.10--
 		union ALL
 			select
@@ -72,7 +72,7 @@ with DRE_2026 as (
 			0 as qtd
 		from dre.final_notas_avulcas
 		where cod_conta_nv2 in ('1.10')
-		and sk_decisor in (2,77,80,84,85,86)
+		and sk_decisor in (2,77,80,84,85,86,87)
 		union all
 		SELECT
 			sk_decisor,
@@ -85,7 +85,7 @@ with DRE_2026 as (
 			0 qtd
 		from dre.final_despesas
 			WHERE cod_conta_nv2 in ('1.10')
-			and sk_decisor in (2,77,80,84,85,86)
+			and sk_decisor in (2,77,80,84,85,86,87)
 	--FRETE CUSTO TRR--
 		union ALL
 			select
@@ -118,7 +118,7 @@ with DRE_2026 as (
 			sum(qtde)			as qtd
 		from dre.final_faturamento cff
 		where cod_conta_nv2 is not null
-			and cff.sk_decisor in (2,77,80,84,85,86)
+			and cff.sk_decisor in (2,77,80,84,85,86,87)
 			GROUP BY 1,2,3,4,5,6
 		UNION ALL 
 	--CUSTO RECARGA CELULARES 1.7--
@@ -148,7 +148,7 @@ with DRE_2026 as (
 			0 qtd
 		from dre.final_despesas cfd
 		where cod_conta_nv2 in ('1.08')
-			and cfd.sk_decisor in (2,77,80,84,85,86)
+			and cfd.sk_decisor in (2,77,80,84,85,86,87)
 		union all 
 	--CUSTO PERDAS 1.9--
 		select
@@ -162,7 +162,7 @@ with DRE_2026 as (
 			0 as qtd
 		from dre.final_perdas cfp
 		where 
-		 cfp.sk_decisor in (2,77,80,84,85,86)
+		 cfp.sk_decisor in (2,77,80,84,85,86,87)
 	--CUSTO RECEITAS DIVERSAS 1.10--
 		union ALL
 		select
@@ -176,7 +176,7 @@ with DRE_2026 as (
 			0 qtd
 		from dre.final_notas_avulcas
 		where cod_conta_nv2 in ('1.10')
-		and sk_decisor in (2,77,80,84,85,86)
+		and sk_decisor in (2,77,80,84,85,86,87)
 		union all
 		SELECT
 			sk_decisor,
@@ -189,7 +189,7 @@ with DRE_2026 as (
 			0 qtd
 		from dre.final_despesas
 			WHERE cod_conta_nv2 in ('1.10')
-			and sk_decisor in (2,77,80,84,85,86)
+			and sk_decisor in (2,77,80,84,85,86,87)
 	--CUSTO FRETE TRR--
 		union ALL
 			select
@@ -303,7 +303,7 @@ with DRE_2026 as (
 		from dre.final_despesas
 			WHERE cod_conta_nv2 not in ('1.01','1.02','1.03','1.04','1.05','1.08','1.10','4.07','4.10','4.11')
 			and cod_conta_nv2 is not null
-			and sk_decisor in (2,77,80,84,85,86)
+			and sk_decisor in (2,77,80,84,85,86,87)
 			AND ((idempresa IN (1019) AND dtlcto >= '20251201')
 			   OR 
 			    (idempresa NOT IN (1019)))
@@ -321,7 +321,7 @@ with DRE_2026 as (
 			'cashback' origem
 		from dre.final_cashback
 		where cod_conta_nv2 is not null
-		and sk_decisor in (2,77,80,84,85,86)
+		and sk_decisor in (2,77,80,84,85,86,87)
 		-- TAXAS DE CARTÕES --
 		union all 
 			select
@@ -336,7 +336,7 @@ with DRE_2026 as (
 			'txs_cartoes' origem
 		from dre.final_taxas_cartoes
 		where cod_conta_nv2 is not null
-		and sk_decisor in (2,77,80,84,85,86)
+		and sk_decisor in (2,77,80,84,85,86,87)
 	--DESPESAS DIVERSAS 1.10--
 		union ALL
 			select
@@ -351,7 +351,7 @@ with DRE_2026 as (
 			'notas_avulcas' origem
 		from dre.final_notas_avulcas
 		where cod_conta_nv2 not in ('1.10')
-		and sk_decisor in (2,77,80,84,85,86)
+		and sk_decisor in (2,77,80,84,85,86,87)
 	-- JUROS RECEBIDOS --
 		union all 
 			select
@@ -366,10 +366,10 @@ with DRE_2026 as (
 			'juros_rcbidos' origem
 		from dre.final_juros_recebidos
 		where cod_conta_nv2 is not null
-		and sk_decisor in (2,77,80,84,85,86)
+		and sk_decisor in (2,77,80,84,85,86,87)
 	)
 	select * from DRE_2026
 	where dtlcto >= '20260101'
-	and sk_decisor in (2,77,80,84,85,86)
+	and sk_decisor in (2,77,80,84,85,86,87)
 union ALL
 select * from dre.resultado_consolidado_2025 rc 

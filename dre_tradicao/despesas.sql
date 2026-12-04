@@ -28,7 +28,7 @@ FROM stg.stg_fdespesas d
 	    and sfr.id_ativo
 WHERE d.id_ativo
 	  and d.emissao::date >= '20250101' 
-	  and d.codcliente::int IN (2,77)
+	  and d.codcliente::int IN (2,77,87)
 union
 select 
 sk_decisor || '-' || idempresa	AS bkey_empresa,

@@ -8,7 +8,7 @@ from
 	stg.stg_contasfinanceiras d
 where
 	id_ativo
-	and d.codcliente in (2,77)
+	and d.codcliente in (2,77,87)
 ),
 contas2 as(
 select

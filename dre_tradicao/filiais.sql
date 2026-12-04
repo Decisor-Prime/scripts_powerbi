@@ -19,7 +19,7 @@ left join stg_tradicao.temp_tradicao_bandeiras ttb
 	on fr.sk_decisor = ttb.rede
 	and ttb.filial = fr.idempresa 
 where fr.active
-	and ce.sk_decisor in (2,77)
+	and ce.sk_decisor in (2,77,87)
 union all
 select
     el.sk_decisor || '-' || el.idempresa as bkey_empresa,
