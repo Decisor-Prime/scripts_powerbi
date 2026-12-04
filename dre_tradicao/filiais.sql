@@ -20,6 +20,7 @@ left join stg_tradicao.temp_tradicao_bandeiras ttb
 	and ttb.filial = fr.idempresa 
 where fr.active
 	and ce.sk_decisor in (2,77,87)
+	and (sd.codcliente is distinct from 87 or sd.idempresa in (10,11))
 union all
 select
     el.sk_decisor || '-' || el.idempresa as bkey_empresa,

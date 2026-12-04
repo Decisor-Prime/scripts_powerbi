@@ -29,6 +29,8 @@ FROM stg.stg_fdespesas d
 WHERE d.id_ativo
 	  and d.emissao::date >= '20250101' 
 	  and d.codcliente::int IN (2,77,87)
+	  and (d.codcliente is distinct from 87 or d.idempresa in (10,11)) --Manter apenas filiais 10 e 11 na base da ZAP
+		and not coalesce(d.codcliente = 87 and d.centrocusto = 5093 and d.idpessoa = 493, false) --Remover os fretes da Coonecta na conta de Fretes terceiros (esse custo já está no produto)
 union
 select 
 sk_decisor || '-' || idempresa	AS bkey_empresa,
