@@ -2,4 +2,4 @@ select
 	*
 from public.dcalendario
 where
-	ano > 2024
+	ano > 2023
